@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arena Breakout Stats</title>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Arena Ops</h1>
+      </header>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="input">Saisie</button>
+        <button class="tab-btn" data-tab="history">Historique</button>
+        <button class="tab-btn" data-tab="stats">Stats</button>
+      </div>
+
+      <main>
+        <!-- INPUT VIEW -->
+        <section id="input" class="view-section active">
+          <div class="card">
+            <form id="game-form">
+              <div class="form-group">
+                <label>Résultat</label>
+                <select name="result" required>
+                  <option value="extracted">Extracted (Succès)</option>
+                  <option value="kia">KIA (Mort)</option>
+                  <option value="mia">MIA (Disparu/Timeout)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Carte (Map)</label>
+                <select name="map" required>
+                  <option value="Farm">Farm</option>
+                  <option value="Valley">Valley</option>
+                  <option value="Northridge">Northridge</option>
+                  <option value="Armory">Armory</option>
+                  <option value="TV Station">TV Station</option>
+                  <option value="Port">Port</option>
+                  <option value="Mine">Mine</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Mode</label>
+                <select name="mode">
+                  <option value="tactical">Tactical Ops (PMC)</option>
+                  <option value="covert">Covert Ops (Scav)</option>
+                </select>
+              </div>
+
+              <div style="display: flex; gap: 1rem;">
+                <div class="form-group" style="flex: 1;">
+                  <label>Kills Opérateurs</label>
+                  <input type="number" name="kills_operators" min="0" value="0">
+                </div>
+                <div class="form-group" style="flex: 1;">
+                  <label>Kills Bots</label>
+                  <input type="number" name="kills_bots" min="0" value="0">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Valeur Butin (Koen)</label>
+                <input type="number" name="loot" min="0" value="0" step="1000">
+              </div>
+
+              <button type="submit" class="btn">Enregistrer la partie</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- HISTORY VIEW -->
+        <section id="history" class="view-section">
+          <div id="history-list" class="card">
+            <p style="text-align: center; color: var(--text-secondary);">Aucune partie enregistrée.</p>
+          </div>
+        </section>
+
+        <!-- STATS VIEW -->
+        <section id="stats" class="view-section">
+          <div class="stat-grid">
+            <div class="stat-item">
+              <span class="stat-value" id="stat-games">0</span>
+              <span class="stat-label">Parties Jouées</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="stat-survival">0%</span>
+              <span class="stat-label">Taux de Survie</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="stat-kd">0.0</span>
+              <span class="stat-label">K/D (Opérateurs)</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="stat-loot">0</span>
+              <span class="stat-label">Butin Total</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
